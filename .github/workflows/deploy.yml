@@ -26,6 +26,8 @@ jobs:
         run: bun install
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Build app
         run: bun run build --base="/${{ github.event.repository.name }}/"
       - name: Upload Pages artifact
