@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+:root {
+  --void-backdrop: #0B0C12;
+  --obsidian-stone: #141620;
+  --crypt-slate: #1F2230;
+  --basalt-trim: #292D3F;
+  --forged-iron: #3C4257;
+  --core-amethyst: #8B5CF6;
+  --core-magenta: #E879F9;
+  --torch-amber: #F59E0B;
+  --coin-gold: #FBBF24;
+  --gold-trim: #C89B3C;
+  --danger-crimson: #EF4444;
+  --victory-emerald: #10B981;
+  --panel-obsidian: #151722;
+  --card-elevated: #222536;
+  --text-bone: #F4F1EA;
+  --text-ash: #9CA3AF;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0B0C12;
+  color: #F4F1EA;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-rank {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.chiseled-title {
+  text-shadow:
+    0 2px 0 rgba(200, 155, 60, 0.32),
+    0 4px 12px rgba(11, 12, 18, 0.95),
+    0 10px 28px rgba(11, 12, 18, 0.85);
+}
+
+.gold-title-shadow {
+  text-shadow:
+    0 2px 10px rgba(11, 12, 18, 0.95),
+    0 0 18px rgba(251, 191, 36, 0.28);
+}
+
+/* Primary CTA diagonal glint sweep (every 4200ms) */
+@keyframes cta-glint {
+  0%, 74% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.42;
+  }
+  94% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.animate-cta-glint {
+  animation: cta-glint 4.2s ease-in-out infinite;
+}
+
+/* Gentle breathing outer amethyst glow (2600ms) */
+@keyframes core-glow-breathe {
+  0%, 100% {
+    box-shadow:
+      0 10px 28px -4px rgba(139, 92, 246, 0.44),
+      0 0 18px rgba(139, 92, 246, 0.25),
+      inset 0 1px 0 rgba(251, 191, 36, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 12px 38px -2px rgba(139, 92, 246, 0.68),
+      0 0 28px rgba(232, 121, 249, 0.36),
+      inset 0 1px 0 rgba(251, 191, 36, 0.65);
+  }
+}
+
+.animate-core-cta-glow {
+  animation: core-glow-breathe 2.6s ease-in-out infinite;
+}
+
+/* Slow rune ring rotation (8000ms) */
+@keyframes rune-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rune-spin {
+  animation: rune-spin 8s linear infinite;
+}
+
+/* Floating diamond spark motes on splash */
+@keyframes spark-drift {
+  0% {
+    transform: translateY(28px) rotate(45deg) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-90px) rotate(45deg) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-spark-drift {
+  animation: spark-drift 3.4s ease-in-out infinite;
+}
+
+/* Subtle diamond shimmer (4500ms) */
+@keyframes diamond-shimmer {
+  0%, 82%, 100% {
+    filter: brightness(1) drop-shadow(0 0 4px rgba(139, 92, 246, 0.55));
+  }
+  91% {
+    filter: brightness(1.45) drop-shadow(0 0 10px rgba(232, 121, 249, 0.95));
+  }
+}
+
+.animate-diamond-shimmer {
+  animation: diamond-shimmer 4.5s ease-in-out infinite;
+}
+
+/* Soft crest breathing glow (3000ms) */
+@keyframes crest-breathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(232, 121, 249, 0.45));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(232, 121, 249, 0.85));
+    transform: scale(1.06);
+  }
+}
+
+.animate-crest-breathe {
+  animation: crest-breathe 3s ease-in-out infinite;
+}
+
+/* Codex tome sparkle glint (5000ms) */
+@keyframes tome-sparkle {
+  0%, 86%, 100% {
+    opacity: 0.15;
+    transform: scale(0.75);
+  }
+  93% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+.animate-tome-sparkle {
+  animation: tome-sparkle 5s ease-in-out infinite;
+}
+
+/* Orbit hint opacity gentle cycle */
+@keyframes hint-fade {
+  0%, 100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 0.86;
+  }
+}
+
+.animate-hint-fade {
+  animation: hint-fade 3.2s ease-in-out infinite;
+}
+
+/* Portrait rotate phone icon */
+@keyframes rotate-phone {
+  0%, 18% {
+    transform: rotate(0deg);
+  }
+  45%, 72% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-rotate-phone {
+  animation: rotate-phone 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Modal pop-in (220ms) */
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modal-pop 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gentle shake feedback on disabled prev button */
+@keyframes gentle-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-3px); }
+}
+
+.animate-gentle-shake {
+  animation: gentle-shake 240ms ease-in-out;
+}
+
+/* Press squish utility (94% in 90ms) */
+.btn-squish {
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 140ms ease,
+              background-color 140ms ease,
+              box-shadow 140ms ease,
+              filter 140ms ease;
+}
+
+.btn-squish:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* Custom Dark-Fantasy Range Slider */
+input[type="range"].obsidian-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].obsidian-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FDE68A, #FBBF24 55%, #B45309 100%);
+  border: 2px solid #F4F1EA;
+  box-shadow: 0 2px 10px rgba(11, 12, 18, 0.85), 0 0 10px rgba(251, 191, 36, 0.45);
+  cursor: pointer;
+  transition: transform 90ms ease;
+}
+
+input[type="range"].obsidian-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+input[type="range"].obsidian-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FDE68A, #FBBF24 55%, #B45309 100%);
+  border: 2px solid #F4F1EA;
+  box-shadow: 0 2px 10px rgba(11, 12, 18, 0.85), 0 0 10px rgba(251, 191, 36, 0.45);
+  cursor: pointer;
+}
+
+/* Custom sleek dark scrollbar for modals */
+.obsidian-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.obsidian-scroll::-webkit-scrollbar-track {
+  background: #141620;
+  border-radius: 999px;
+}
+
+.obsidian-scroll::-webkit-scrollbar-thumb {
+  background: #3C4257;
+  border-radius: 999px;
+}
+
+.obsidian-scroll::-webkit-scrollbar-thumb:hover {
+  background: #C89B3C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cta-glint,
+  .animate-core-cta-glow,
+  .animate-rune-spin,
+  .animate-spark-drift,
+  .animate-diamond-shimmer,
+  .animate-crest-breathe,
+  .animate-tome-sparkle,
+  .animate-hint-fade,
+  .animate-rotate-phone {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "CORE MASTER: SHADOW DUNGEON",
+  "description": "Dark-fantasy stylized 3D dungeon management game featuring a live interactive Obsidian Dungeon Core Diorama, synthesized subterranean audio, and complete Overlord command interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
